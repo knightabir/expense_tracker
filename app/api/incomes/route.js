@@ -72,11 +72,11 @@ export async function POST(req) {
         const userId = await requireAuth(req);
 
         const body = await req.json();
-        const { source, amount, currency, date, note } = body;
+        const { source, amount, date, note } = body;
 
-        if (!source || !amount || !currency || !date) {
+        if (!source || !amount || !date) {
             return Response.json(
-                { status: false, message: "Missing required fields. Required: source, amount, currency, date." },
+                { status: false, message: "Missing required fields. Required: source, amount, date." },
                 { status: 400 }
             );
         }
@@ -85,7 +85,6 @@ export async function POST(req) {
             userId,
             source,
             amount,
-            currency,
             date,
             note: note || "",
         });
