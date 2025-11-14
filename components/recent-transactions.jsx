@@ -83,6 +83,11 @@ export default function RecentTransactions() {
                   <p className="text-xs text-muted-foreground">
                     {new Date(t.date).toLocaleDateString()}
                   </p>
+                  {t.note && (
+                    <div>
+                      <span className="text-muted-foreground">{t.note}</span>
+                    </div>
+                  )}
                 </div>
                 <span
                   className={`font-semibold ${
